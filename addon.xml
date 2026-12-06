@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="script.arcticfuse.focus" name="Arctic Fuse Focus" version="1.5.0" provider-name="caiwx86">
+<addon id="script.arcticfuse.focus" name="Arctic Fuse Focus" version="1.6.0" provider-name="caiwx86">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
     </requires>
@@ -7,10 +7,10 @@
         <provides>executable</provides>
     </extension>
     <extension point="xbmc.addon.metadata">
-        <summary lang="en_GB">Focus helper for Arctic Fuse 3</summary>
-        <summary lang="zh">Arctic Fuse 3 焦点助手</summary>
-        <description lang="en_GB">Focuses the currently playing or last played episode in the OSD playlist and poster wall of the Arctic Fuse 3 skin.</description>
-        <description lang="zh">在 OSD 播放列表与海报墙中定位当前/上次播放的剧集。</description>
+        <summary lang="en_GB">Focus helper for Arctic Fuse 3 and other skins</summary>
+        <summary lang="zh_CN">Arctic Fuse 3 及通用皮肤的焦点助手</summary>
+        <description lang="en_GB">Focus helper used by the skin: positions the OSD playlist / wall / audio-subtitle stream panel on the current item without a visible scroll, and provides the forced reboot helper for CoreELEC. All modes are optional and fail silently, so any skin can call them defensively.</description>
+        <description lang="zh_CN">皮肤调用的焦点助手：OSD 播放列表、海报墙、音频/字幕流面板打开时定位到当前条目且无可见滚动；同时内置 CoreELEC 强制重启助手。所有模式均为可选、失败静默，任何皮肤都可以按需调用。</description>
         <platform>all</platform>
         <license>MIT</license>
         <source>https://github.com/caiwx86/script.arcticfuse.focus</source>

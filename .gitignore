@@ -1,3 +1,7 @@
-__pycache__/
+.git/__pycache__/
 *.pyc
+build/
+dist/
+repo/
 *.zip
+.DS_Store
