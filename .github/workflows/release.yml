@@ -81,7 +81,7 @@ jobs:
           {
             echo '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
             echo '<addons>'
-            cat "build/$addon/addon.xml"
+            sed '/^<?xml/d' "build/$addon/addon.xml"
             echo '</addons>'
           } > repo/addons.xml
           md5sum repo/addons.xml | awk '{print $1}' > repo/addons.xml.md5
