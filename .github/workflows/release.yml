@@ -119,11 +119,11 @@ jobs:
           tag="${{ steps.ver.outputs.tag }}"
           addon="${ADDON_ID}"
           {
-            echo "Arctic Fuse Focus **$tag** (branch ${GITHUB_REF_NAME})."
+            echo "Arctic Fuse Focus **$tag** (branch $GITHUB_REF_NAME)."
             echo
-            echo "Install `$addon-$version.zip` with *Add-ons > Install from zip file*."
+            echo "Install $addon-$version.zip with Add-ons > Install from zip file."
             echo
-            echo "Kodi file source (auto-updates): `https://raw.githubusercontent.com/$GITHUB_REPOSITORY/gh-pages/`"
+            echo "Kodi file source: https://raw.githubusercontent.com/$GITHUB_REPOSITORY/gh-pages/"
             echo
             echo "Changes:"
             git log --pretty='- %s' -n 20
@@ -132,4 +132,8 @@ jobs:
           if [ "${{ steps.ver.outputs.prerelease }}" = "true" ]; then
             args+=(--prerelease)
           fi
-          gh "${args[@]}" "dist/$addon-$version.zip" "dist/addons.xml" "dist/addons.xml.md5"
+          for attempt in 1 2 3; do
+            gh "${args[@]}" "dist/$addon-$version.zip" "dist/addons.xml" "dist/addons.xml.md5" && break
+            echo "release create failed (attempt $attempt), retrying in 10s"
+            sleep 10
+          done
