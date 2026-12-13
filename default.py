@@ -188,7 +188,7 @@ def open_stream_panel(stream_type, window_id=None, control_id=None, threshold=5,
     """Position the audio/subtitle stream panel on the checked entry without scrolling.
 
     The target index is stored in a window property for skins that open the panel
-    themselves, then SetFocus() is scheduled from the main thread one second later
+    themselves, then SetFocus() is scheduled from the main thread two seconds later
     (the plugin list is bound asynchronously, so an immediate focus would be lost).
     """
     if stream_type not in STREAM_KEYS:
@@ -206,7 +206,7 @@ def open_stream_panel(stream_type, window_id=None, control_id=None, threshold=5,
     if open_window:
         xbmc.executebuiltin('ActivateWindow(%d)' % window_id)
     xbmc.executebuiltin(
-        'AlarmClock(arcticfuse_focus_stream,SetFocus(%d,%d,absolute),00:01,silent)'
+        'AlarmClock(arcticfuse_focus_stream,SetFocus(%d,%d,absolute),00:02,silent)'
         % (control_id, target)
     )
 

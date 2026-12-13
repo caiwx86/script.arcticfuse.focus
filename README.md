@@ -23,7 +23,7 @@ Arctic Fuse 3 皮肤的可选焦点助手，同时面向其它皮肤提供通用
 默认窗口/控件 id 为 Arctic Fuse 3：audio = 1146/6206，subtitle = 1147/6207。
 
 ```xml
-<!-- 音频面板：插件自己打开窗口并在 1 秒后把焦点移到已勾选音轨 -->
+<!-- 音频面板：插件自己打开窗口并在 2 秒后把焦点移到已勾选音轨 -->
 <onfocus condition="System.HasAddon(script.arcticfuse.focus)">RunScript(script.arcticfuse.focus,stream,audio)</onfocus>
 
 <!-- 字幕面板 -->
@@ -44,7 +44,7 @@ Arctic Fuse 3 皮肤的可选焦点助手，同时面向其它皮肤提供通用
 <onfocus>ActivateWindow(1200)</onfocus>
 ```
 
-`stream_prepare` 只写入目标位置并安排 1 秒后的定位，不打开窗口。
+`stream_prepare` 只写入目标位置并安排 2 秒后的定位，不打开窗口。
 
 行为：
 
